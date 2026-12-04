@@ -32,12 +32,8 @@ CSV files -> [Bronze: raw Delta tables] -> [Silver: cleaned + quality checks] ->
 - (Write in your own words) SP, RJ and MG account for about two thirds of delivered orders.
 - (Write in your own words) Some top-revenue sellers have below-average ratings.
 
-## Dashboard
-![Dashboard](dashboard.png)
-
-## Pipeline run
-![Job graph](job_graph.png)
-
+![Dashboard](dashboard.png.png)
+![Job graph](job_graph.png.png)
 ## How to run
 1. Download the Olist dataset from Kaggle and upload the 9 CSVs to a Unity Catalog Volume at `/Volumes/workspace/bronze/raw_files/`.
 2. Run `00_setup`, then the notebooks in numeric order, or create a Job with the dependencies shown above.
