@@ -25,12 +25,11 @@ CSV files -> [Bronze: raw Delta tables] -> [Silver: cleaned + quality checks] ->
 - **Idempotent:** every layer uses overwrite, so re-running the pipeline gives identical numbers.
 - **Auto Loader:** checkpointed, exactly-once ingestion (re-runs add no duplicate rows).
 - **Orchestration:** a 9-task Lakeflow Job with dependencies, a daily 7:00 AM IST schedule and failure email alerts. A full run takes about 3 minutes.
-
 ## Insights from the data
-- (Write in your own words) Revenue peaks around Black Friday 2017 (24 Nov 2017: 1,166 orders).
-- (Write in your own words) About 8% of delivered orders arrive late. The slowest states are RR, AP and AM, but AL and MA are the real problem states (long delivery and high late %).
-- (Write in your own words) SP, RJ and MG account for about two thirds of delivered orders.
-- (Write in your own words) Some top-revenue sellers have below-average ratings.
+- **Seasonality:** Monthly revenue grew from almost nothing in late 2016 to roughly R$1M a month by Nov 2017 and stayed around that level through mid-2018. The single biggest day was Black Friday, 24 Nov 2017, with 1,166 orders and R$178K in gross revenue.
+- **Slow is not the same as late:** About 8% of delivered orders arrive after the promised date. RR, AP and AM have the longest delivery times (26-29 days) but low late rates (4-12%), because their promised dates are long. AL (24.5 days, 23.9% late) and MA (21.5 days, 19.7% late) are the real problem states: they are slow and still miss their promise.
+- **Concentration:** SP, RJ and MG account for about two thirds of delivered orders (64,198 of 96,470). SP alone is about 42%.
+- **Seller risk:** The top 5 sellers bring about 7.7% of product revenue, yet one of them has an average rating of only 3.49 against about 4.1 across all reviews. High-revenue sellers with low ratings are a risk for the marketplace.
 
 ![Dashboard](dashboard.png.png)
 ![Job graph](job_graph.png.png)
